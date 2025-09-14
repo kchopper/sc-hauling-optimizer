@@ -1,0 +1,28 @@
+source "https://rubygems.org"
+
+ruby "3.3.0"
+
+gem "rails", "~> 8.0.0"
+gem "pg", "~> 1.5"
+gem "puma", "~> 6.4"
+gem "turbo-rails"
+gem "stimulus-rails"
+gem "importmap-rails"
+gem "tailwindcss-rails"
+gem "solid_queue", "~> 0.9"
+gem "redis", "~> 5.2"
+gem "rack-attack"
+gem "cloudinary"
+gem "faraday", "~> 2.10"
+gem "jbuilder"
+
+group :development, :test do
+  gem "dotenv-rails"
+end
+
+group :development do
+  gem "foreman"
+  gem "listen", "~> 3.8"
+  gem "web-console"
+end
+

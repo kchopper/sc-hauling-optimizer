@@ -1,0 +1,57 @@
+<div class="mx-auto max-w-5xl py-8">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Review Missions</h1>
+    <span class="text-sm px-2 py-1 rounded bg-gray-100">Status: <%= @upload.status %></span>
+  </div>
+
+  <% if @upload.cloudinary_url.present? %>
+    <video src="<%= @upload.cloudinary_url %>" controls class="w-full mb-6 rounded"></video>
+  <% end %>
+
+  <% if @upload.missions.any? %>
+    <table class="min-w-full text-left text-sm">
+      <thead class="text-gray-500">
+        <tr>
+          <th class="py-2">Title</th>
+          <th>Payout (aUEC)</th>
+          <th>Confidence</th>
+          <th>Legs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @upload.missions.each do |m| %>
+          <tr class="border-b">
+            <td class="py-2 font-medium"><%= m.title %></td>
+            <td><%= m.payout_auec %></td>
+            <td><%= number_with_precision(m.confidence, precision: 2) if m.confidence %></td>
+            <td>
+              <ul class="list-disc ml-4">
+                <% m.mission_legs.each do |l| %>
+                  <li><%= l.sku %> — <%= l.scu %> SCU: <%= l.pickup_location_id %> → <%= l.dropoff_location_id %></li>
+                <% end %>
+              </ul>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <div class="mt-6 flex items-center gap-3">
+      <%= form_with url: optimize_upload_path(@upload), method: :post do %>
+        <label class="block mb-2">Select Ship</label>
+        <select name="ship_id" class="border rounded px-2 py-1">
+          <% Ship.all.each do |s| %>
+            <option value="<%= s.id %>"><%= s.name %> — <%= s.scu %> SCU</option>
+          <% end %>
+        </select>
+        <button class="ml-2 px-4 py-2 bg-green-600 text-white rounded">Optimize</button>
+      <% end %>
+
+      <% if @upload.route.present? %>
+        <%= link_to "View Results", route_path(@upload.route), class: "px-4 py-2 bg-indigo-600 text-white rounded" %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-600">Parsing in progress… This page updates when ready.</p>
+  <% end %>
+</div>

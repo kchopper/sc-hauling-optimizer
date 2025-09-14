@@ -1,0 +1,51 @@
+<div class="mx-auto max-w-3xl py-8">
+  <h1 class="text-2xl font-semibold mb-6">Upload Mission Clip</h1>
+
+  <div class="mb-4 p-4 border rounded bg-gray-50">
+    <p class="mb-2">Tips:</p>
+    <ul class="list-disc ml-6 text-sm text-gray-700">
+      <li>Record 10–30s clicking each contract field, pause ~1s.</li>
+      <li>Ensure text is sharp; avoid motion blur.</li>
+    </ul>
+  </div>
+
+  <button id="cloudinary-upload" class="px-4 py-2 bg-blue-600 text-white rounded">Upload via Cloudinary</button>
+
+  <%= form_with url: uploads_path, method: :post, id: "upload_form", class: "hidden" do |f| %>
+    <%= hidden_field_tag :cloudinary_public_id %>
+    <%= hidden_field_tag :cloudinary_url %>
+    <%= hidden_field_tag :duration_sec %>
+    <%= hidden_field_tag :patch_version, "Alpha 3.x" %>
+  <% end %>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const btn = document.getElementById('cloudinary-upload');
+    btn?.addEventListener('click', function(){
+      // Expect Cloudinary Upload Widget available globally
+      if (window.cloudinary && window.cloudinary.createUploadWidget) {
+        const widget = window.cloudinary.createUploadWidget({
+          cloudName: '<%= ENV.fetch("CLOUDINARY_CLOUD_NAME", "") %>',
+          uploadPreset: '<%= ENV.fetch("CLOUDINARY_UPLOAD_PRESET", "") %>',
+          sources: ['local','camera'],
+          multiple: false,
+          resourceType: 'video',
+          clientAllowedFormats: ['mp4','mov','webm']
+        }, (error, result) => {
+          if (!error && result && result.event === 'success') {
+            const info = result.info;
+            document.querySelector('[name=cloudinary_public_id]').value = info.public_id;
+            document.querySelector('[name=cloudinary_url]').value = info.secure_url;
+            document.querySelector('[name=duration_sec]').value = Math.round(info.duration || 0);
+            document.getElementById('upload_form').submit();
+          }
+        });
+        widget.open();
+      } else {
+        alert('Cloudinary widget not loaded.');
+      }
+    });
+  });
+</script>
+

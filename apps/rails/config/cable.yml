@@ -1,0 +1,16 @@
+development:
+  <% if ENV["REDIS_URL"].present? %>
+  adapter: redis
+  url: <%= ENV["REDIS_URL"] %>
+  channel_prefix: sc_hauling_optimizer_development
+  <% else %>
+  adapter: async
+  <% end %>
+
+test:
+  adapter: test
+
+production:
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
+  channel_prefix: sc_hauling_optimizer_production

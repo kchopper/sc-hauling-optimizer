@@ -1,0 +1,27 @@
+# General
+.DS_Store
+*.log
+tmp/
+.env
+**/.env
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Node
+node_modules/
+
+# Rails
+log/
+tmp/
+storage/
+public/assets/
+public/packs/
+.bundle/
+vendor/bundle/
+db/*.sqlite3*
+config/master.key
+config/credentials.yml.enc
+

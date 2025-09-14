@@ -1,0 +1,7 @@
+{
+  "name": "sc-hauling-optimizer-python",
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  }
+}
+

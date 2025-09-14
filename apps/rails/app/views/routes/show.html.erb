@@ -1,0 +1,16 @@
+<div class="mx-auto max-w-5xl py-8">
+  <h1 class="text-2xl font-semibold mb-4">Optimized Route</h1>
+
+  <div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="p-3 rounded bg-gray-50">Total time: <%= @route.total_time_sec %> s</div>
+    <div class="p-3 rounded bg-gray-50">Profit: <%= @route.total_profit %> aUEC</div>
+    <div class="p-3 rounded bg-gray-50">Profit/min: <%= number_with_precision(@route.profit_per_min, precision: 2) %></div>
+  </div>
+
+  <h2 class="text-xl font-medium mb-2">Stops</h2>
+  <pre class="bg-gray-900 text-gray-100 p-4 rounded overflow-auto"><%= JSON.pretty_generate(@route.ordered_stops || []) %></pre>
+
+  <h2 class="text-xl font-medium mt-6 mb-2">Compartments</h2>
+  <pre class="bg-gray-900 text-gray-100 p-4 rounded overflow-auto"><%= JSON.pretty_generate(@route.compartments || {}) %></pre>
+</div>
+
